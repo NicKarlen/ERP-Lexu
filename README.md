@@ -26,11 +26,11 @@ Vorgehen nach dem internen Briefing (`docs/`, nicht im Repository):
 | Phase | Stand |
 | --- | --- |
 | 0 – Abgrenzung | Vorschläge aus dem Briefing übernommen (Schweiz, KMU 1–250 MA plus Gross-ERP, Buchhaltung als eigenes Segment, Ziel 60–100 Lösungen) |
-| 1 – Longlist | `docs/longlist.csv` (lokal): Startliste des Briefings plus Funde aus der Swissdec-Liste |
+| 1 – Longlist | `docs/longlist.csv` (lokal): Startliste des Briefings plus Funde aus der Swissdec-Liste; im Dezember 2026 erweitert |
 | 2 – Schema | Datenmodell, Skala und Prüfregeln in `datencheck.py` fertig |
-| 3 – Steckbriefe | Erste Runde: 36 Lösungen (10 Buchhaltung, 11 KMU-ERP, 5 Mittelstand, 2 Gross, 8 Branchen), rund 1000 Angaben noch «offen» |
-| 4 – Qualitätssicherung | `datencheck.py --offen` liefert die Aufgabenliste |
-| 5 – Marktanalyse | Gliederung mit automatischen Kennzahlen in `daten/Marktanalyse ERP Schweiz 2026.md` |
+| 3 – Steckbriefe | 86 Lösungen (19 Buchhaltung, 27 KMU-ERP, 11 Mittelstand, 3 Gross, 26 Branchen), Stand Dezember 2026. Rund 1750 Einzelangaben sind öffentlich nicht belegt und als «noch offen» markiert |
+| 4 – Qualitätssicherung | `datencheck.py --offen` liefert die Aufgabenliste; Pull Requests werden automatisch geprüft (`.github/workflows/pruefen.yml`) |
+| 5 – Marktanalyse | geschrieben: `daten/Marktanalyse ERP Schweiz 2026.md`, Kennzahlen und Tabellen kommen automatisch aus den Daten |
 | 6 – Website | fertig: Berater, Verzeichnis, Steckbriefe, Vergleich, Grundlagen, Marktanalyse, Über, 404, Vorschaubild, GitHub Pages |
 
 ## Für Mitwirkende
@@ -48,6 +48,16 @@ python -m venv .venv                        # nur beim ersten Mal
 
 Dann http://127.0.0.1:8000 öffnen. Änderungen in `daten/` oder `erpverzeichnis/` werden automatisch neu gebaut.
 Nur bauen: `.venv\Scripts\python build.py` → Ergebnis in `_site/`.
+
+### Lokal ansehen (Linux, macOS)
+
+```bash
+python3 -m venv .venv                       # nur beim ersten Mal
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python build.py --serve
+```
+
+Die übrigen Befehle in dieser Anleitung laufen gleich, mit `.venv/bin/python` statt `.venv\Scripts\python`.
 
 ### Veröffentlichen
 
@@ -105,5 +115,5 @@ erpverzeichnis/ui.py        Icons, Maskottchen-Bausteine
 erpverzeichnis/templates/   HTML (Jinja2)
 erpverzeichnis/static/      CSS, JS, Maskottchen (WebP), Vorschaubild
 design/                     Skripte für Maskottchen und Vorschaubild
-.github/                    GitHub Pages, Formular «Fehler melden»
+.github/                    GitHub Pages, Prüfung von Pull Requests, Formular «Fehler melden»
 ```

@@ -22,7 +22,7 @@
   <link rel="canonical" href="{{ site_url }}{{ pfad }}">
   {% endif %}
   {% block head %}{% endblock %}
-  <link rel="stylesheet" href="{{ root }}static/style.css">
+  <link rel="stylesheet" href="{{ root }}static/style.css?v={{ version }}">
   <link rel="icon" type="image/png" href="{{ root }}static/maskottchen/kopf.png">
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -84,6 +84,6 @@
     <div class="dr-bd" id="drawer-body"></div>
   </aside>
   {% block scripts %}{% endblock %}
-  <script src="{{ root }}static/app.js" defer></script>
+  <script src="{{ root }}static/app.js?v={{ version }}" defer></script>
 </body>
 </html>

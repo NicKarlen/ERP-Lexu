@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_makros.html" import sk with context %}
 {% block title %}Grundlagen: ERP verständlich erklärt{% endblock %}
-{% block description %}Was ist ein ERP, wann reicht eine Buchhaltung, was bedeuten Swissdec, QR-Rechnung, eBill, camt und GeBüV – und wie gehen Sie bei der Auswahl vor?{% endblock %}
+{% block description %}Was ist ein ERP, wann reicht eine Buchhaltung, was bedeuten Swissdec, QR-Rechnung, eBill, camt und GeBüV, was hat sich 2026 geändert – und wie gehen Sie bei der Auswahl vor?{% endblock %}
 {% block content %}
 <div class="wrap narrow prosa">
   <section class="seiten-hero">
@@ -42,6 +42,18 @@
       {% for key, label, hilfe in schweiz %}
       <div><dt>{{ label }}</dt><dd>{{ hilfe }}</dd></div>
       {% endfor %}
+    </dl>
+  </section>
+
+  <section id="neu-2026">
+    <h2>Was sich 2026 geändert hat</h2>
+    <p>Diese Punkte sollten Sie bei einer bestehenden Lösung kontrollieren und bei einer neuen verlangen:</p>
+    <dl class="glossar">
+      <div><dt>Lohnmeldung: ELM 4.0 ist abgeschaltet</dt><dd>Lohnmeldungen für das Jahr 2026 brauchen ELM 5.0 oder neuer. Ist Ihre Lohnsoftware noch auf einem alten Stand, muss sie vor dem Jahresabschluss aktualisiert werden. Die Nachfolgeversion ELM 6.0 ist veröffentlicht. <a href="https://www.swissdec.ch/abschaltung-elm-4-0" target="_blank" rel="noopener">Swissdec zur Abschaltung</a></dd></div>
+      <div><dt>QR-Rechnung: nur noch strukturierte Adressen</dt><dd>Seit dem 21. November 2025 müssen Strasse, Hausnummer, Postleitzahl und Ort in getrennten Feldern stehen. Prüfen Sie Ihre Kunden- und Lieferantenstammdaten.</dd></div>
+      <div><dt>Zahlungen: altes Format läuft nicht mehr</dt><dd>Seit dem 14. November 2026 verarbeiten die Banken Zahlungsaufträge nur noch in der ISO-20022-Version von 2019 und nicht mehr mit unstrukturierten Adressen. <a href="https://www.six-group.com/dam/download/banking-services/standardization/sps/factsheet-address-messageversion-erp-de.pdf" target="_blank" rel="noopener">Merkblatt von SIX (PDF)</a></dd></div>
+      <div><dt>Lastschrift: Ende absehbar</dt><dd>LSV+ und BDD laufen Ende September 2028 aus. Wer regelmässig Beträge einzieht, sollte den Wechsel planen, zum Beispiel auf eBill.</dd></div>
+      <div><dt>MWST: Sätze unverändert</dt><dd>Die Erhöhung zugunsten der 13. AHV-Rente wurde am 29. November 2026 abgelehnt. Es bleibt bei 8.1 % (Normalsatz), 2.6 % (reduziert) und 3.8 % (Beherbergung).</dd></div>
     </dl>
   </section>
 
@@ -96,7 +108,8 @@
     <dl class="glossar">
       <div><dt>Mandant</dt><dd>Eine Firma im System. «Mehrmandantenfähig» heisst: mehrere Firmen in derselben Software, z.B. eine Holding mit Tochtergesellschaften.</dd></div>
       <div><dt>Konsolidierung</dt><dd>Die Zahlen mehrerer Firmen zu einem Konzernabschluss zusammenfassen.</dd></div>
-      <div><dt>Swissdec / ELM</dt><dd>Swissdec ist der Schweizer Standard für die elektronische Lohnmeldung (ELM). Eine zertifizierte Lohnsoftware übermittelt Löhne direkt an AHV-Ausgleichskasse, Unfall- und Krankentaggeldversicherer, Steuerämter (Quellensteuer) und das Bundesamt für Statistik.</dd></div>
+      <div><dt>Swissdec / ELM</dt><dd>Swissdec ist der Schweizer Standard für die elektronische Lohnmeldung (ELM). Eine zertifizierte Lohnsoftware übermittelt Löhne direkt an AHV-Ausgleichskasse, Unfall- und Krankentaggeldversicherer, Steuerämter (Quellensteuer) und das Bundesamt für Statistik. Für das Lohnjahr 2026 braucht es ELM 5.0 oder neuer.</dd></div>
+      <div><dt>Strukturierte Adresse</dt><dd>Strasse, Hausnummer, Postleitzahl und Ort stehen in eigenen Feldern statt in einer freien Textzeile. Pflicht auf der QR-Rechnung.</dd></div>
       <div><dt>QR-Rechnung</dt><dd>Der Schweizer Einzahlungsschein mit Swiss QR Code, der die früheren roten und orangen Einzahlungsscheine abgelöst hat.</dd></div>
       <div><dt>eBill</dt><dd>Die Rechnung landet direkt im E-Banking der Kundin und kann dort mit einem Klick freigegeben werden.</dd></div>
       <div><dt>pain.001</dt><dd>Dateiformat nach ISO 20022, mit dem die Software Zahlungsaufträge an die Bank übergibt.</dd></div>

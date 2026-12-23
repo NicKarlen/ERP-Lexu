@@ -7,7 +7,8 @@ description: Aktualisiert die Daten des ERP-Verzeichnisses (daten/erp_verzeichni
 
 Die Website ist statisch (GitHub Pages). `build.py` erzeugt sie aus **nur** zwei Quellen:
 `daten/erp_verzeichnis.json` und `daten/Marktanalyse*.md`. Es gibt keine Datenbank und keinen Server.
-Lokale Vorschau mit automatischem Neubau: `.venv\Scripts\python build.py --serve`.
+Lokale Vorschau mit automatischem Neubau: `.venv\Scripts\python build.py --serve`
+(Linux/macOS: überall `.venv/bin/python` statt `.venv\Scripts\python`).
 Online wird die Seite nach einem Push auf `main` per GitHub Actions neu gebaut – Datenfehler brechen den Build ab.
 
 ## Ablauf
@@ -67,4 +68,8 @@ Neue Felder nur zusammen mit `meta.felder` und einer Zuordnung in `erpverzeichni
 `daten/Marktanalyse ERP Schweiz 2026.md`: Links `[Name](tool:<id>)` und `[Text](seite:verzeichnis|grundlagen|berater|vergleich)`.
 Platzhalter: `{{ anzahl }}`, `{{ anzahl_swissdec }}`, `{{ anzahl_cloud }}`, `{{ anzahl_onprem }}`, `{{ anzahl_daten_ch }}`,
 `{{ anzahl_cloud_act }}`, `{{ anzahl_buchhaltung }}`, `{{ anzahl_kmu }}`, `{{ anzahl_mittelstand }}`, `{{ anzahl_gross }}`,
-`{{ anzahl_branche }}`, `{{ anzahl_pruefpunkte }}`, `{{ stand }}`. Unbekannte Platzhalter oder IDs brechen den Build ab.
+`{{ anzahl_branche }}`, `{{ anzahl_pruefpunkte }}`, `{{ anzahl_ki }}`, `{{ anzahl_testversion }}`, `{{ anzahl_api }}`, `{{ stand }}`.
+Ganze Tabellen, die mit den Daten mitwachsen (je auf eine eigene Zeile, Leerzeile davor und danach):
+`{{ tabelle_module }}` (Bereich × Segment), `{{ tabelle_schweiz }}` (Schweiz-Funktionen), `{{ tabelle_datenort }}`,
+`{{ tabelle_kosten }}` (Segment × Kostenstufe). Zahlen im Text wenn möglich als Platzhalter schreiben; nach grösseren
+Updates die Aussagen im Text gegen die neuen Tabellen lesen. Unbekannte Platzhalter oder IDs brechen den Build ab.

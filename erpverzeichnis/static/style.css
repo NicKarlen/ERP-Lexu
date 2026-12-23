@@ -526,7 +526,7 @@ a.opt:hover .ic, .opt-radio:hover .ic { transform: scale(1.08) rotate(-6deg); }
 .analyse h3 { margin-top: 1.75rem; }
 .analyse blockquote { margin: 1.25rem 0; background: var(--accent-soft); border-radius: 16px; padding: .9rem 1.15rem; }
 .analyse blockquote p { margin: 0; color: var(--text); }
-.analyse table { border-collapse: collapse; width: 100%; font-size: .875rem; margin: 1rem 0 1.5rem; display: block; overflow-x: auto; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; }
+.analyse table { border-collapse: collapse; width: fit-content; max-width: 100%; font-size: .875rem; margin: 1rem 0 1.5rem; display: block; overflow-x: auto; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; }
 .analyse th, .analyse td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 .analyse th { background: var(--bg-2); font-weight: 700; white-space: nowrap; }
 .analyse tr:last-child td { border-bottom: 0; }

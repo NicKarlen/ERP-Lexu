@@ -5,6 +5,7 @@ https://<name>.github.io/<repo>/ genauso wie lokal oder mit eigener Domain.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -19,7 +20,7 @@ from markupsafe import Markup, escape
 
 from .data import (ANALYSE_GLOB, AUFWAND, BEDARF, BEREICHE, BETRIEB_TEXT, BRANCHE_INFO, BRANCHEN, DATENORT, DOCS_DIR,
                    GROESSE_INFO, GROESSEN, KOSTEN, MODUL_FELDER, SCHWEIZ, SEGMENTE, SKALA, Verzeichnis, empfehlen,
-                   filtern, get_verzeichnis, gruende, treffer_liste)
+                   filtern, get_verzeichnis, gruende, ja_nein, treffer_liste)
 from .ui import ZEICHEN, icon, maskottchen, waechter, zeichen
 
 HIER = Path(__file__).resolve().parent
@@ -144,6 +145,47 @@ def _slug(value, separator="-"):
     return re.sub(r"[^a-z0-9]+", separator, value).strip(separator)
 
 
+def _tabelle(kopf: list[str], zeilen: list[list]) -> str:
+    """Markdown-Tabelle für die Marktanalyse."""
+    return "\n".join("| " + " | ".join(str(x) for x in z) + " |" for z in [kopf, ["---"] * len(kopf), *zeilen])
+
+
+def _nach_segment(ls) -> list[tuple[dict, list]]:
+    return [(s, [l for l in ls if l.seg["id"] == s["id"]]) for s in SEGMENTE.values()]
+
+
+def tabelle_module(ls) -> str:
+    """Bereich × Segment: Wie viele Lösungen decken den Bereich selbst ab (im Standard oder gegen Aufpreis)?"""
+    gruppen = _nach_segment(ls)
+    selbst = ("voll", "modul")
+    zeilen = [["Buchhaltung", *(sum(l.module["fibu"]["key"] in selbst for l in g) for _, g in gruppen)]]
+    zeilen += [[b["label"], *(sum(l.bedarf(b["key"])["key"] in selbst for l in g) for _, g in gruppen)] for b in BEDARF]
+    return _tabelle(["Bereich", *(f"{s['label']} ({len(g)})" for s, g in gruppen)], zeilen)
+
+
+def tabelle_schweiz(ls) -> str:
+    """Schweiz-Funktion × Antwort."""
+    zeilen = []
+    for feld, label, _ in SCHWEIZ:
+        werte = [ja_nein(l.raw.get(feld, "")) for l in ls]
+        zeilen.append([label, *(werte.count(k) for k in ("ja", "teils", "nein", "offen"))])
+    return _tabelle(["Funktion", "Ja", "Teilweise, Modul oder Partner", "Nein", "Noch offen"], zeilen)
+
+
+def tabelle_datenort(ls) -> str:
+    zeilen = [[d["label"], sum(l.dort["key"] == k for l in ls)] for k, d in DATENORT.items()]
+    return _tabelle(["Datenort", "Lösungen"], [z for z in zeilen if z[1]])
+
+
+def tabelle_kosten(ls) -> str:
+    """Segment × Kostenstufe."""
+    zeilen = []
+    for s, g in _nach_segment(ls):
+        stufen = [l.kosten["label"] if l.kosten else "" for l in g]
+        zeilen.append([s["label"], *(stufen.count(k["label"]) for k in KOSTEN.values()), stufen.count("")])
+    return _tabelle(["Segment", *(k["label"] for k in KOSTEN.values()), "Noch offen"], zeilen)
+
+
 def analyse_platzhalter(v: Verzeichnis) -> dict:
     """Zahlen, die in der Marktanalyse als {{ name }} verwendet werden können."""
     ls = v.loesungen
@@ -155,7 +197,14 @@ def analyse_platzhalter(v: Verzeichnis) -> dict:
         "anzahl_daten_ch": sum(l.dort["key"] == "ch" for l in ls),
         "anzahl_cloud_act": sum(l.cloud_act == "ja" for l in ls),
         "anzahl_pruefpunkte": sum(l.pruefpunkte for l in ls),
+        "anzahl_ki": sum(l.module["ki_funktionen"]["key"] in ("voll", "modul", "basis") for l in ls),
+        "anzahl_testversion": sum(ja_nein(l.testversion) == "ja" for l in ls),
+        "anzahl_api": sum(ja_nein(l.api) == "ja" for l in ls),
         "stand": datum_lang(v.stand),
+        "tabelle_module": tabelle_module(ls),
+        "tabelle_schweiz": tabelle_schweiz(ls),
+        "tabelle_datenort": tabelle_datenort(ls),
+        "tabelle_kosten": tabelle_kosten(ls),
     }
     for s in SEGMENTE.values():
         werte[f"anzahl_{s['id']}"] = sum(l.seg["id"] == s["id"] for l in ls)
@@ -301,6 +350,8 @@ def bauen(ziel: Path, log=print) -> int:
              "daten_status": v.meta.get("status", ""), "site_url": site_url, "repo_url": repo_url,
              "daten_geprueft": sum(1 for l in v.loesungen if l.pruefpunkte == 0),
              "daten_offen": sum(l.pruefpunkte for l in v.loesungen)}
+    # Prüfsumme in der Adresse von CSS und JS: Nach einem Update lädt der Browser sicher die neue Version.
+    basis["version"] = hashlib.sha256(b"".join((HIER / "static" / n).read_bytes() for n in ("style.css", "app.js"))).hexdigest()[:8]
     seiten = 0
     geschrieben: set[Path] = set()
 
